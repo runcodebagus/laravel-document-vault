@@ -1,0 +1,65 @@
+{
+    "name": "runcodebagus/laravel-document-vault",
+    "description": "Secure, auditable document storage for Laravel applications.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/runcodebagus/laravel-document-vault",
+    "support": {
+        "issues": "https://github.com/runcodebagus/laravel-document-vault/issues",
+        "source": "https://github.com/runcodebagus/laravel-document-vault"
+    },
+    "authors": [
+        {
+            "name": "Run Code Bagus",
+            "email": "team@runcodebagus.com",
+            "homepage": "https://github.com/runcodebagus",
+            "role": "Developer"
+        }
+    ],
+    "keywords": [
+        "laravel",
+        "document-storage",
+        "encryption",
+        "minio",
+        "s3",
+        "privacy",
+        "security"
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^10.5|^11.0",
+        "laravel/pint": "^1.13",
+        "phpstan/phpstan": "^1.11",
+        "league/flysystem-aws-s3-v3": "^3.35"
+    },
+    "autoload": {
+        "psr-4": {
+            "DocumentVault\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DocumentVault\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DocumentVault\\DocumentVaultServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:minio": "DOCUMENT_VAULT_RUN_MINIO_TESTS=1 phpunit tests/Integration/MinioIntegrationTest.php",
+        "format": "pint",
+        "analyse": "phpstan analyse src tests --debug --no-progress --level=6 --memory-limit=1G",
+        "security:audit": "composer audit --no-interaction"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
