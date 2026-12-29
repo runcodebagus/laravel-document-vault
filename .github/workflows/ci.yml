@@ -25,7 +25,7 @@ jobs:
             testbench: '^10.0'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -36,9 +36,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer update --no-interaction --prefer-dist --with-all-dependencies \
+          # This library intentionally does not commit composer.lock. Partial
+          # updates require an existing lock file, so apply the matrix
+          # constraints to the disposable CI checkout and resolve everything.
+          composer require --no-interaction --no-update \
             "illuminate/support:${{ matrix.laravel }}" \
             "orchestra/testbench:${{ matrix.testbench }}"
+          composer update --no-interaction --prefer-dist --with-all-dependencies
 
       - name: Run tests
         run: composer test
@@ -57,7 +61,7 @@ jobs:
     needs: test
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
