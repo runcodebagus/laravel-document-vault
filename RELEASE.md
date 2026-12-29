@@ -44,3 +44,7 @@ v0.1.0-beta.1
 ```
 
 The release must be labeled experimental/public beta. Do not claim production readiness, regulatory compliance, streaming encryption, or built-in external KMS support.
+
+## Compatibility policy for beta
+
+The beta supports Laravel 12 and 13. Laravel 11 is intentionally excluded because its security-support window has ended. Each supported Laravel major is tested against its matching Orchestra Testbench major in CI. A new Laravel major is added only after the package test suite and MinIO integration test pass on it.

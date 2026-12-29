@@ -1,8 +1,12 @@
 # Laravel Document Vault
 
+![Public beta](https://img.shields.io/badge/status-public%20beta-orange)
+
 Secure, encrypted, auditable document storage for Laravel applications.
 
 `laravel-document-vault` stores sensitive documents such as identity cards, passports, tax documents, and contracts in private S3-compatible object storage. MinIO is the primary local integration target, but the package uses Laravel Filesystem so other S3-compatible disks can be used too.
+
+This repository is an experimental public beta (`v0.1.0-beta.1`) from Run Code Bagus. It is suitable for evaluation and controlled deployments after an application-specific security review; it is not a compliance certification or a blanket production-readiness claim.
 
 ## What it provides
 
@@ -32,17 +36,19 @@ Do not claim compliance merely by installing this package. Deployment, key manag
 ## Requirements
 
 - PHP 8.2+;
-- Laravel 11 or 12;
+- Laravel 12 or 13;
 - OpenSSL with AES-256-GCM support;
 - a configured Laravel filesystem disk;
 - SQLite/MySQL/PostgreSQL for document metadata and audits.
+
+The supported compatibility range is Laravel 12 and 13. Laravel 11 is not supported because its security-support period has ended. The CI matrix tests PHP 8.2–8.4 against the matching Laravel/Testbench versions.
 
 ## Installation
 
 For a published package:
 
 ```bash
-composer require document-vault/laravel-document-vault
+composer require runcodebagus/laravel-document-vault
 php artisan vendor:publish --tag=document-vault-config
 php artisan migrate
 ```

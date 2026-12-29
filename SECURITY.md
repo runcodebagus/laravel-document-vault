@@ -2,6 +2,8 @@
 
 This project is a pre-v0.1 public beta and must not be treated as a compliance certification or a replacement for an independent security review.
 
+The beta compatibility target is Laravel 12 and 13. Laravel 11 is intentionally excluded because it is outside Laravel's security-support window.
+
 ## Reporting a vulnerability
 
 Security contact: `team@runcodebagus.com`

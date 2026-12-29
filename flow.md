@@ -76,7 +76,7 @@ Fitur tersebut boleh menjadi package/plugin terpisah setelah core vault stabil.
 
 ### Termasuk
 
-- Laravel 11+ atau versi minimum yang diputuskan saat implementasi dimulai.
+- Laravel 12 atau 13 selama major version tersebut masih menerima security fixes.
 - PHP version mengikuti Laravel minimum yang dipilih.
 - Storage driver `s3` melalui Laravel Filesystem.
 - MinIO compatibility dengan `endpoint` dan `use_path_style_endpoint`.
