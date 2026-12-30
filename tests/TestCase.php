@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace DocumentVault\Tests;
 
 use DocumentVault\DocumentVaultServiceProvider;
+use Illuminate\Foundation\Application;
 use Orchestra\Testbench\TestCase as OrchestraTestCase;
 
 abstract class TestCase extends OrchestraTestCase
@@ -15,7 +16,7 @@ abstract class TestCase extends OrchestraTestCase
     }
 
     /**
-     * @param \Illuminate\Foundation\Application $app
+     * @param  Application  $app
      */
     protected function configureTestDatabase($app): void
     {
