@@ -18,7 +18,10 @@ return new class extends Migration
             $table->string('type', 100);
             $table->string('status', 20)->default('active')->index();
             $table->string('disk', 100);
-            $table->string('object_key', 1024)->unique();
+            // 768 characters keeps the unique index within MySQL's 3072-byte
+            // InnoDB limit when using utf8mb4, while remaining generous for
+            // opaque vault keys and future prefixes.
+            $table->string('object_key', 768)->unique();
             $table->string('original_name_enc', 2048)->nullable();
             $table->string('mime_type', 255)->nullable();
             $table->unsignedBigInteger('size')->nullable();

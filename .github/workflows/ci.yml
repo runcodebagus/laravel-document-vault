@@ -85,7 +85,16 @@ jobs:
         run: docker compose -f docker-compose.minio.yml up -d
 
       - name: Wait for MinIO
-        run: curl --fail --retry 30 --retry-delay 2 http://127.0.0.1:9000/minio/health/live
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:9000/minio/health/live; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose -f docker-compose.minio.yml ps
+          docker compose -f docker-compose.minio.yml logs minio
+          exit 1
 
       - name: Run MinIO integration test
         run: composer test:minio
