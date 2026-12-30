@@ -33,6 +33,8 @@ The MVP is intentionally designed for small sensitive documents:
 
 Do not claim compliance merely by installing this package. Deployment, key management, access policy, retention policy, and operational controls remain application responsibilities.
 
+See [production-readiness.md](docs/production-readiness.md) for the deployment controls and the explicit gate for a future `v1.0.0` release.
+
 ## Requirements
 
 - PHP 8.2+;

@@ -93,3 +93,65 @@ jobs:
       - name: Stop MinIO
         if: always()
         run: docker compose -f docker-compose.minio.yml down -v
+
+  database:
+    runs-on: ubuntu-latest
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - database: mysql
+            image: mysql:8.4
+            port: 3306
+            username: root
+            password: root
+          - database: pgsql
+            image: postgres:17
+            port: 5432
+            username: postgres
+            password: postgres
+
+    services:
+      database:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: document_vault_test
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: document_vault_test
+        ports:
+          - 3306:3306
+          - 5432:5432
+        options: >-
+          --health-cmd="${{ matrix.database == 'mysql' && 'mysqladmin ping -h 127.0.0.1 -uroot -proot' || 'pg_isready -U postgres -d document_vault_test' }}"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, openssl, pdo_mysql, pdo_pgsql
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer require --no-interaction --no-update \
+            "illuminate/support:^12.0" \
+            "orchestra/testbench:^10.0"
+          composer update --no-interaction --prefer-dist --with-all-dependencies
+
+      - name: Run database test suite
+        env:
+          DOCUMENT_VAULT_TEST_DB: ${{ matrix.database }}
+          DB_HOST: 127.0.0.1
+          DB_PORT: ${{ matrix.port }}
+          DB_DATABASE: document_vault_test
+          DB_USERNAME: ${{ matrix.username }}
+          DB_PASSWORD: ${{ matrix.password }}
+        run: composer test

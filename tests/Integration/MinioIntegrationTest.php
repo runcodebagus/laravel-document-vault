@@ -21,12 +21,7 @@ final class MinioIntegrationTest extends TestCase
             return;
         }
 
-        $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'sqlite',
-            'database' => ':memory:',
-            'prefix' => '',
-        ]);
+        $this->configureTestDatabase($app);
         $app['config']->set('document-vault.master_key', base64_encode(random_bytes(32)));
         $app['config']->set('filesystems.disks.minio-integration', [
             'driver' => 's3',
@@ -54,7 +49,7 @@ final class MinioIntegrationTest extends TestCase
         parent::setUp();
 
         $this->ensureBucketExists();
-        $this->artisan('migrate')->assertExitCode(0);
+        $this->artisan('migrate:fresh')->assertExitCode(0);
         $this->app->bind(DocumentAuthorizer::class, fn (): DocumentAuthorizer => new class implements DocumentAuthorizer
         {
             public function authorizeDownload(SecureDocument $document, mixed $actor): void {}

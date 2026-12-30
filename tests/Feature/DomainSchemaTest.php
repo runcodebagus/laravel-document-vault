@@ -14,17 +14,12 @@ final class DomainSchemaTest extends TestCase
 {
     protected function defineEnvironment($app): void
     {
-        $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'sqlite',
-            'database' => ':memory:',
-            'prefix' => '',
-        ]);
+        $this->configureTestDatabase($app);
     }
 
     public function test_package_migrations_create_the_domain_tables(): void
     {
-        $this->artisan('migrate')->assertExitCode(0);
+        $this->artisan('migrate:fresh')->assertExitCode(0);
 
         self::assertTrue(Schema::hasTable('secure_documents'));
         self::assertTrue(Schema::hasTable('document_audits'));

@@ -3,6 +3,10 @@ includes:
 
 parameters:
     level: 6
+    # Laravel and Flysystem expose framework return types through PHPDoc.
+    # Tests intentionally verify those runtime contracts, so do not treat
+    # those annotations as proof that an assertion is redundant.
+    treatPhpDocTypesAsCertain: false
     paths:
         - src
         - tests

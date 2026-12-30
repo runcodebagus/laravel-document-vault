@@ -19,12 +19,7 @@ final class DocumentDownloaderTest extends TestCase
 {
     protected function defineEnvironment($app): void
     {
-        $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'sqlite',
-            'database' => ':memory:',
-            'prefix' => '',
-        ]);
+        $this->configureTestDatabase($app);
         $app['config']->set('document-vault.master_key', base64_encode(random_bytes(32)));
     }
 
@@ -32,7 +27,7 @@ final class DocumentDownloaderTest extends TestCase
     {
         parent::setUp();
 
-        $this->artisan('migrate')->assertExitCode(0);
+        $this->artisan('migrate:fresh')->assertExitCode(0);
         Storage::fake('minio');
         $this->app->bind(DocumentAuthorizer::class, fn (): DocumentAuthorizer => new class implements DocumentAuthorizer
         {

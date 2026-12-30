@@ -32,6 +32,7 @@ Also verify:
 - no credentials, PII, or real documents are committed;
 - the CI matrix is green for supported Laravel/PHP versions;
 - the MinIO CI job is green;
+- the MySQL and PostgreSQL CI jobs are green;
 - README examples match the public `DocumentVault` API;
 - migrations work on supported databases;
 - `CHANGELOG.md` contains the release notes;
