@@ -14,6 +14,9 @@ abstract class TestCase extends OrchestraTestCase
         return [DocumentVaultServiceProvider::class];
     }
 
+    /**
+     * @param \Illuminate\Foundation\Application $app
+     */
     protected function configureTestDatabase($app): void
     {
         $driver = getenv('DOCUMENT_VAULT_TEST_DB') ?: 'sqlite';
